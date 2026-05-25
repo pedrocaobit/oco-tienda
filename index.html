@@ -11,10 +11,10 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #e5d9cf;
+      --bg: #e3d6cb;
       --burgundy: #6b1a1a;
-      --text: #1a1a1a;
-      --text-light: #555;
+      --text: #1c1c1c;
+      --text-mid: #444;
       --border: #c9b9ae;
     }
 
@@ -30,87 +30,79 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 28px 40px;
-      position: relative;
+      padding: 26px 44px;
     }
 
     .logo {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
+      text-decoration: none;
       flex-shrink: 0;
     }
-
-    .logo-circle {
-      width: 22px;
-      height: 22px;
+    .logo-dot {
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background-color: var(--burgundy);
+      background: var(--burgundy);
     }
 
-    nav.main-nav {
-      display: flex;
-      gap: 48px;
-      align-items: center;
+    nav.main {
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
+      display: flex;
+      gap: 52px;
     }
-
-    nav.main-nav a {
-      text-decoration: none;
-      color: var(--text);
+    nav.main a {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 400;
-      letter-spacing: 0.02em;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.01em;
     }
+    nav.main a:hover { color: var(--burgundy); }
 
-    nav.main-nav a:hover { color: var(--burgundy); }
-
-    .cart {
-      font-size: 13px;
-      letter-spacing: 0.08em;
+    .cart-link {
+      font-size: 12px;
+      letter-spacing: 0.1em;
       color: var(--text);
       text-decoration: none;
       font-weight: 400;
+      white-space: nowrap;
     }
 
     /* ── SUBNAV ── */
-    .subnav-wrapper {
+    .subnav {
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      padding: 14px 40px;
+      padding: 13px 44px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-
-    nav.sub-nav {
+    .subnav-left {
       display: flex;
-      gap: 40px;
-      align-items: center;
+      gap: 38px;
     }
-
-    nav.sub-nav a {
-      text-decoration: none;
-      color: var(--text);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      font-weight: 400;
+    .subnav-left a {
+      font-size: 10.5px;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 400;
     }
-
-    nav.sub-nav a.active {
+    .subnav-left a.active {
       text-decoration: underline;
       text-underline-offset: 4px;
     }
+    .subnav-left a:hover { color: var(--burgundy); }
 
-    nav.sub-nav a:hover { color: var(--burgundy); }
-
-    .filtros-btn {
-      font-size: 11px;
-      letter-spacing: 0.14em;
+    .filtros {
+      font-size: 10.5px;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       background: none;
       border: none;
@@ -120,276 +112,246 @@
       font-weight: 400;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+    }
+    .filtros-arrow { font-size: 13px; line-height: 1; }
+
+    /* ── MAIN CONTENT ── */
+    main {
+      padding: 52px 44px 80px;
     }
 
-    .filtros-btn::after {
-      content: '›';
-      font-size: 14px;
-    }
-
-    /* ── PRODUCT GRID ── */
-    .shop-grid {
-      padding: 48px 40px;
+    /* product grid rows */
+    .product-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 48px 32px;
+      gap: 52px 30px;
+      margin-bottom: 52px;
     }
 
-    .product-card {
+    .product {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
     }
-
-    .product-img {
+    .product img {
       width: 100%;
-      aspect-ratio: 3/4;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
-      margin-bottom: 16px;
-      background-color: #d4c5b9;
+      display: block;
+      margin-bottom: 18px;
     }
-
-    .product-img.placeholder {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #a89080;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-    }
-
     .product-name {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-size: 15px;
-      font-weight: 400;
       color: var(--burgundy);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       letter-spacing: 0.01em;
     }
-
     .product-price {
       font-size: 13px;
       font-weight: 300;
       color: var(--text);
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
-
     .swatches {
       display: flex;
       gap: 7px;
       justify-content: center;
     }
-
-    .swatch {
-      width: 14px;
-      height: 14px;
+    .sw {
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       cursor: pointer;
-      transition: transform 0.15s;
     }
+    .sw.active { outline: 1.5px solid #333; outline-offset: 2px; }
+    .sw-darkred   { background: #6b1a1a; }
+    .sw-red       { background: #8c2020; }
+    .sw-brown     { background: #5a3318; }
+    .sw-pink      { background: #d4a0a0; }
+    .sw-lightpink { background: #e8c8c8; }
+    .sw-green     { background: #2a5030; }
+    .sw-navy      { background: #1a2a4a; }
 
-    .swatch:hover { transform: scale(1.2); }
-    .swatch.active { outline: 1.5px solid var(--text); outline-offset: 2px; }
-
-    /* swatch colors */
-    .s-darkred   { background: #6b1a1a; }
-    .s-red       { background: #8b2020; }
-    .s-brown     { background: #5a3520; }
-    .s-pink      { background: #d4a0a0; }
-    .s-lightpink { background: #e8c8c8; }
-    .s-green     { background: #2a5030; }
-    .s-navy      { background: #1a2a4a; }
-
-    /* ── COLLECTION PHOTO (full-width inside grid) ── */
-    .collection-row {
-      grid-column: 1 / -1;
+    /* ── COLLECTION OLIVIA ── */
+    .collection-olivia {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
-      align-items: end;
-      margin: 8px 0;
+      grid-template-columns: 43fr 57fr;
+      margin-bottom: 52px;
     }
-
-    .collection-photo {
+    .collection-olivia img {
       width: 100%;
-      aspect-ratio: 4/5;
+      display: block;
       object-fit: cover;
-      background-color: #c8bdb5;
     }
-
-    .collection-photo.placeholder {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #9a8880;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-    }
-
     .collection-caption {
-      padding: 0 40px 32px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      justify-content: flex-end;
+      padding: 0 0 36px 44px;
     }
-
-    .collection-caption .name {
+    .collection-caption .cname {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 400;
       color: var(--text);
+      line-height: 1.1;
     }
-
-    .collection-caption .location {
+    .collection-caption .cloc {
       font-size: 12px;
-      font-weight: 300;
-      letter-spacing: 0.06em;
-      color: var(--text-light);
+      letter-spacing: 0.07em;
+      color: var(--text-mid);
+      margin-top: 3px;
     }
 
-    /* collection full-width variant */
-    .collection-full {
-      grid-column: 1 / -1;
+    /* ── COLLECTION SILVIA ── */
+    .collection-silvia {
       display: flex;
       justify-content: center;
       position: relative;
-      margin: 8px 0;
+      margin-bottom: 0;
     }
-
-    .collection-full .collection-photo {
-      width: 50%;
-      aspect-ratio: 4/5;
+    .collection-silvia .silvia-wrap {
+      position: relative;
+      width: 40%;
     }
-
-    .collection-full .collection-caption {
+    .collection-silvia img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .collection-silvia .collection-caption {
       position: absolute;
-      bottom: 32px;
-      left: 50%;
-      transform: translateX(-50%);
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 0 0 28px 0;
+      align-items: center;
       text-align: center;
-      padding: 0;
-      width: 300px;
     }
   </style>
 </head>
 <body>
 
-  <!-- HEADER -->
-  <header>
-    <a href="#" class="logo" aria-label="Oco">
-      <div class="logo-circle"></div>
-      <div class="logo-circle"></div>
-    </a>
+<header>
+  <a href="#" class="logo">
+    <div class="logo-dot"></div>
+    <div class="logo-dot"></div>
+  </a>
 
-    <nav class="main-nav">
-      <a href="#">Tienda</a>
-      <a href="#">Sobre Oco</a>
-      <a href="#">Colecciones</a>
-    </nav>
+  <nav class="main">
+    <a href="#">Tienda</a>
+    <a href="#">Sobre Oco</a>
+    <a href="#">Colecciones</a>
+  </nav>
 
-    <a href="#" class="cart">Mi cesta (0)</a>
-  </header>
+  <a href="#" class="cart-link">Mi cesta (0)</a>
+</header>
 
-  <!-- SUBNAV -->
-  <div class="subnav-wrapper">
-    <nav class="sub-nav">
-      <a href="#" class="active">Favoritos</a>
-      <a href="#">Packs</a>
-      <a href="#">Tomos</a>
-      <a href="#">Carátulas</a>
-      <a href="#">Piezas experimentales</a>
-    </nav>
-    <button class="filtros-btn">Filtros</button>
+<div class="subnav">
+  <div class="subnav-left">
+    <a href="#" class="active">Favoritos</a>
+    <a href="#">Packs</a>
+    <a href="#">Tomos</a>
+    <a href="#">Carátulas</a>
+    <a href="#">Piezas experimentales</a>
   </div>
+  <button class="filtros">Filtros <span class="filtros-arrow">›</span></button>
+</div>
 
-  <!-- PRODUCTS -->
-  <div class="shop-grid">
+<main>
 
-    <!-- Row 1 -->
-    <div class="product-card">
-      <div class="product-img placeholder">imagen producto</div>
+  <!-- Fila 1 -->
+  <div class="product-row">
+    <div class="product">
+      <img src="img/img_p0_0.jpeg" alt="Libreta infinita A4 / Rojo">
       <div class="product-name">Libreta infinita A4 / Rojo</div>
       <div class="product-price">50,00 €</div>
       <div class="swatches">
-        <div class="swatch s-darkred active"></div>
-        <div class="swatch s-pink"></div>
-        <div class="swatch s-lightpink"></div>
+        <div class="sw sw-darkred active"></div>
+        <div class="sw sw-pink"></div>
+        <div class="sw sw-lightpink"></div>
       </div>
     </div>
 
-    <div class="product-card">
-      <div class="product-img placeholder">imagen producto</div>
+    <div class="product">
+      <img src="img/img_p0_7.jpeg" alt="Carátula A4 / Rojo">
       <div class="product-name">Carátula A4 / Rojo</div>
       <div class="product-price">40,00 €</div>
       <div class="swatches">
-        <div class="swatch s-red active"></div>
-        <div class="swatch s-brown"></div>
-        <div class="swatch s-pink"></div>
-        <div class="swatch s-green"></div>
-        <div class="swatch s-navy"></div>
+        <div class="sw sw-red active"></div>
+        <div class="sw sw-brown"></div>
+        <div class="sw sw-pink"></div>
+        <div class="sw sw-green"></div>
+        <div class="sw sw-navy"></div>
       </div>
     </div>
 
-    <div class="product-card">
-      <div class="product-img placeholder">imagen producto</div>
+    <div class="product">
+      <img src="img/img_p0_2.jpeg" alt="Tomo A4 / 120gr">
       <div class="product-name">Tomo A4 / 120gr</div>
       <div class="product-price">15,00 €</div>
     </div>
+  </div>
 
-    <!-- Collection photo: Olivia -->
-    <div class="collection-row">
-      <div class="collection-photo placeholder">foto colección</div>
-      <div class="collection-caption">
-        <span class="name">Olivia</span>
-        <span class="location">Oviedo 15/07/2026</span>
-      </div>
+  <!-- Colección Olivia -->
+  <div class="collection-olivia">
+    <img src="img/img_p0_1.jpeg" alt="Olivia, Oviedo">
+    <div class="collection-caption">
+      <span class="cname">Olivia</span>
+      <span class="cloc">Oviedo 15/07/2026</span>
     </div>
+  </div>
 
-    <!-- Row 2 -->
-    <div class="product-card">
-      <div class="product-img placeholder">imagen producto</div>
+  <!-- Fila 2 -->
+  <div class="product-row">
+    <div class="product">
+      <img src="img/img_p0_5.jpeg" alt="Libreta infinita A5 / Marrón">
       <div class="product-name">Libreta infinita A5 / Marrón</div>
       <div class="product-price">50,00 €</div>
       <div class="swatches">
-        <div class="swatch s-darkred"></div>
-        <div class="swatch s-brown active"></div>
-        <div class="swatch s-lightpink"></div>
+        <div class="sw sw-darkred"></div>
+        <div class="sw sw-brown active"></div>
+        <div class="sw sw-lightpink"></div>
       </div>
     </div>
 
-    <div class="product-card">
-      <div class="product-img placeholder">imagen producto</div>
+    <div class="product">
+      <img src="img/img_p0_6.jpeg" alt="Carátula A5 / Marrón">
       <div class="product-name">Carátula A5 / Marrón</div>
       <div class="product-price">40,00 €</div>
       <div class="swatches">
-        <div class="swatch s-red"></div>
-        <div class="swatch s-brown active"></div>
-        <div class="swatch s-pink"></div>
-        <div class="swatch s-green"></div>
-        <div class="swatch s-navy"></div>
+        <div class="sw sw-red"></div>
+        <div class="sw sw-brown active"></div>
+        <div class="sw sw-pink"></div>
+        <div class="sw sw-green"></div>
+        <div class="sw sw-navy"></div>
       </div>
     </div>
 
-    <div class="product-card">
-      <div class="product-img placeholder">imagen producto</div>
+    <div class="product">
+      <img src="img/img_p0_3.jpeg" alt="Tomo A5 / 120gr">
       <div class="product-name">Tomo A5 / 120gr</div>
       <div class="product-price">15,00 €</div>
     </div>
+  </div>
 
-    <!-- Collection photo: Silvia -->
-    <div class="collection-full">
-      <div class="collection-photo placeholder">foto colección</div>
+  <!-- Colección Silvia -->
+  <div class="collection-silvia">
+    <div class="silvia-wrap">
+      <img src="img/img_p0_4.jpeg" alt="Silvia, Pontevedra">
       <div class="collection-caption">
-        <span class="name">Silvia</span>
-        <span class="location">Pontevedra 07/02/2026</span>
+        <span class="cname">Silvia</span>
+        <span class="cloc">Pontevedra 07/02/2026</span>
       </div>
     </div>
-
   </div>
+
+</main>
 
 </body>
 </html>
